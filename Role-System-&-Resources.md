@@ -75,11 +75,11 @@ Dictionary:
 
 ### Memberships
 
-| Endpoint                                                  | Action   | Policy                                                                                                                                                             |
-|-----------------------------------------------------------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `GET /organizations/{organization_id}/users`              | `list`   | The user is part of the organization and has at least one role in it.                                                                                              |
-| `POST /organizations/{organization_id}/users/{user_id}`   | `create` | Executive only.                                                                                                                                                    |
-| `DELETE /organizations/{organization_id}/users/{user_id}` | `delete` | It is the current users’ membership or they have a higher privileges role that user of the membership (e.g., regular can’t delete a membership of the maintainer). |
+| Endpoint                                                  | Action   | Policy                                                                                                                                                                 |
+|-----------------------------------------------------------|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `GET /organizations/{organization_id}/users`              | `list`   | The user is part of the organization and has at least one role in it.                                                                                                  |
+| `POST /organizations/{organization_id}/users/{user_id}`   | `create` | Executive only.                                                                                                                                                        |
+| `DELETE /organizations/{organization_id}/users/{user_id}` | `delete` | It is the current users’ membership or they have a higher privileges role than the user of the membership (e.g., regular can’t delete a membership of the maintainer). |
 
 ### Organizations
 
