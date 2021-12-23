@@ -12,9 +12,9 @@ The role system consists of roles, actions, and resources. **Roles** are divided
     * Define authorization over the resources in the organization.
     * Currently, these three roles are implemented: regular, maintainer, and owner. The regular is the role with the least privileges and the owner with the most.
 
-Each role describes a different level of authorization over the different **actions** on the **resources**. An action is a back-end representation of the particular endpoint(s). One action will mostly represent a single endpoint, but there can be a situation where it would be convenient to represent multiple endpoints by a single action. An example can be a situation where multiple endpoints share the same authorization logic.
+Each role describes a different level of authorization over the different **actions** on the **resources**. An action is a back-end representation of the particular endpoint(s). One action will mostly represent a single endpoint, but there can be a situation where it would be convenient to represent multiple endpoints by a single action. An example is when multiple endpoints share the same authorization logic.
 
-The authorization is enabled by the [Bodyguard](https://github.com/schrockwell/bodyguard) package. It uses policies which are a set of rules for the authorization implemented using functions and pattern matching. You can read more about how to add a new policy implementation in the [Bodyguard Policies docs](https://github.com/schrockwell/bodyguard).
+The authorization is enabled by the [Bodyguard](https://github.com/schrockwell/bodyguard) package. It uses policies which are a set of rules for the authorization implemented using functions and pattern matching. You can read more about adding a new policy implementation in the [Bodyguard Policies docs](https://github.com/schrockwell/bodyguard).
 
 ## Roles Overview
 
@@ -75,6 +75,40 @@ Dictionary:
 
 ### Memberships
 
+| Endpoint                                                  | Action   | Policy                                                                                                                                                             |
+|-----------------------------------------------------------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `GET /organizations/{organization_id}/users`              | `list`   | The user is part of the organization and has at least one role in it.                                                                                              |
+| `POST /organizations/{organization_id}/users/{user_id}`   | `create` | Executive only.                                                                                                                                                    |
+| `DELETE /organizations/{organization_id}/users/{user_id}` | `delete` | It is the current users’ membership or they have a higher privileges role that user of the membership (e.g., regular can’t delete a membership of the maintainer). |
 
+### Organizations
 
+| Endpoint                     | Action   | Policy                                                                |
+|------------------------------|----------|-----------------------------------------------------------------------|
+| `GET /organizations`         | `list`   | Only admin.                                                           |
+| `GET /organizations/{id}`    | `read`   | The user is part of the organization and has at least one role in it. |
+| `POST /organizations`        | `create` | All users.                                                            |
+| `PATCH /organizations/{id}`  | `update` | Only executive.                                                       |
+| `DELETE /organizations/{id}` | `delete` | Only owner.                                                           |
+### Roles
 
+| Endpoint | Action | Policy                                                                                      |
+|----------|--------|---------------------------------------------------------------------------------------------|
+| `*`      | `*`    | The owner can manipulate all roles and the maintainer can manipulate only the regular role. |
+
+### Outputs
+
+| Endpoint | Action | Policy                                            |
+|----------|--------|---------------------------------------------------|
+| `*`      | `*`    | All users that can `read` the linked computation. |
+
+### Users
+
+| Endpoint                        | Action          | Policy                                                                                                                                                          |
+|---------------------------------|-----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `GET /users`                    | `list`          | Only admin.                                                                                                                                                     |
+| `GET /users/{id}`               | `read`          | Only if the read user is the current user or the current user is a colleague with the read user (i.e., they are both part of at least one common organization). |
+| `PATCH /users/{id}`             | `update`        | Only if the read user is the current user.                                                                                                                      |
+| `PATCH /users/{id}`             | `update_admin`  | This action is applied when the admin attribute is being changed. Only an admin is authorized to do so.                                                         |
+| `DELETE /users/{id}`            | `delete`        | Same as `update`.                                                                                                                                               |
+| `GET /users/{id}/organizations` | `organizations` | Same as `update`.                                                                                                                                               |
