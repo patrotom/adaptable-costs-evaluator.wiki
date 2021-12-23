@@ -18,7 +18,7 @@ The authorization is enabled by the [Bodyguard](https://github.com/schrockwell/b
 
 ## Roles Overview
 
-You can use the tables below as a cheat sheet for the currently implemented authorization when adding a new policy or integrating the application using its REST API. Each resource in the application has its own separate table. The policies are almost always defined in the current user's context, i.e., the authenticated user with the valid Bearer token.
+You can use the tables below as a cheat sheet for the currently implemented authorization when adding a new policy or integrating the application using its REST API. Each resource in the application has its own separate table. The policies are almost always defined in the current user's context, i.e., the authenticated user with the valid Bearer token. The policy is a representation of who can perform (user) the given action.
 
 `Note:` Update the tables accordingly when a new implementation/role/action is added or changed.
 
