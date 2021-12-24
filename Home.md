@@ -4,5 +4,5 @@ This documentation is intended mainly for the developers. It contains additional
 
 **Table of Contents:**
 
-1. [Role System & Resources](https://github.com/patrotom/adaptable-costs-evaluator/wiki/Role-System-&-Resources)
-2. [[Example Application Setup|Example-Application-Setup]]
+1. [[Example Application Setup|Example-Application-Setup]]
+2. [Role System & Resources](https://github.com/patrotom/adaptable-costs-evaluator/wiki/Role-System-&-Resources)
